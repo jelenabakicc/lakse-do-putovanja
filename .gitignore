@@ -1,0 +1,10 @@
+data/
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Beleške i AI fajlovi
+*.md
+!README.md
+.claude/
