@@ -1,0 +1,124 @@
+{
+ "data": {
+  "title": "Les 2 Alpes zimovanje",
+  "slug": "les2alpes-zimovanje-skijanje",
+  "price_includes": "Autobuski prevoz na relacijama prema programu +\n7 noćenja u apartmanima Immobilier des Alpes +\no\t6 dana skipass Grand Galaxie (1 dan Alpe d Huez, 1 dan Serre Chevalier, Sestriere, Montgenevre/Voie Lactee/Puy St Vincent)+\nUsluge pratioca grupe za sve vreme aranžmana +\nOrganizaciju putovanja u celini",
+  "city_departures": "[{\"name\":\"Sopstveni prevoz\",\"price\":\"-50\"}]",
+  "destinations": [
+   {
+    "slug": "francuska",
+    "parent": {
+     "slug": "evropa"
+    }
+   }
+  ],
+  "departures": [
+   {
+    "start_date": "2027-03-05 20:00:00",
+    "end_date": "2027-03-14 00:00:00",
+    "transportation": "Bus",
+    "departure_availability": "Dostupno",
+    "travel_variations": [
+     {
+      "regular_price": 730,
+      "discount_price": 680,
+      "reserved": 1,
+      "accommodation_type": "1/3 studio",
+      "accommodation_type_int": 3,
+      "accommodation": {
+       "name": "Sata 2 Alpes 📷"
+      }
+     },
+     {
+      "regular_price": 740,
+      "discount_price": 690,
+      "reserved": 1,
+      "accommodation_type": "1/2 studio",
+      "accommodation_type_int": 2,
+      "accommodation": {
+       "name": "Sata 2 Alpes 📷"
+      }
+     },
+     {
+      "regular_price": 620,
+      "discount_price": 570,
+      "reserved": 0,
+      "accommodation_type": "1/5 studio",
+      "accommodation_type_int": 5,
+      "accommodation": {
+       "name": "Sata 2 Alpes 📷"
+      }
+     },
+     {
+      "regular_price": 600,
+      "discount_price": 550,
+      "reserved": 0,
+      "accommodation_type": "1/6 apartman",
+      "accommodation_type_int": 6,
+      "accommodation": {
+       "name": "Sata 2 Alpes 📷"
+      }
+     },
+     {
+      "regular_price": 640,
+      "discount_price": 590,
+      "reserved": 0,
+      "accommodation_type": "1/4 studio",
+      "accommodation_type_int": 4,
+      "accommodation": {
+       "name": "Sata 2 Alpes 📷"
+      }
+     }
+    ]
+   },
+   {
+    "start_date": "2027-03-12 20:00:00",
+    "end_date": "2027-03-21 00:00:00",
+    "transportation": "Bus",
+    "departure_availability": "Dostupno",
+    "travel_variations": [
+     {
+      "regular_price": 600,
+      "discount_price": 550,
+      "reserved": 0,
+      "accommodation_type": "1/4 studio",
+      "accommodation_type_int": 4,
+      "accommodation": {
+       "name": "Sata 2 Alpes 📷"
+      }
+     },
+     {
+      "regular_price": 620,
+      "discount_price": 570,
+      "reserved": 0,
+      "accommodation_type": "1/3 studio",
+      "accommodation_type_int": 3,
+      "accommodation": {
+       "name": "Sata 2 Alpes 📷"
+      }
+     },
+     {
+      "regular_price": 580,
+      "discount_price": 530,
+      "reserved": 0,
+      "accommodation_type": "1/6 apartman",
+      "accommodation_type_int": 6,
+      "accommodation": {
+       "name": "Sata 2 Alpes 📷"
+      }
+     },
+     {
+      "regular_price": 690,
+      "discount_price": 640,
+      "reserved": 0,
+      "accommodation_type": "1/2 studio",
+      "accommodation_type_int": 2,
+      "accommodation": {
+       "name": "Sata 2 Alpes 📷"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

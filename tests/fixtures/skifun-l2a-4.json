@@ -1,0 +1,93 @@
+{
+ "pages": 2,
+ "records": [
+  {
+   "name": "Résidence Vacancéole L'Alba",
+   "destination_points": [
+    {
+     "name": "Les 2 Alpes"
+    }
+   ],
+   "units": [
+    {
+     "name": "Appt. 2 pièces coin nuit 4 pers. 2P4N",
+     "total_price_obligatory_on_reservation": 3284.6,
+     "arrangement_package_components": [
+      {
+       "component_type": "ticket"
+      },
+      {
+       "component_type": "transportation"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Résidence Vacancéole Le Cortina",
+   "destination_points": [
+    {
+     "name": "Les 2 Alpes"
+    }
+   ],
+   "units": [
+    {
+     "name": "Appt. 2 pièces coin nuit 4 pers. 2P4N",
+     "total_price_obligatory_on_reservation": 3371.6,
+     "arrangement_package_components": [
+      {
+       "component_type": "ticket"
+      },
+      {
+       "component_type": "transportation"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "MMV Residence Club Les Clarines",
+   "destination_points": [
+    {
+     "name": "Les 2 Alpes"
+    }
+   ],
+   "units": [
+    {
+     "name": "1 bedroom 4 ppl. CONFORT",
+     "total_price_obligatory_on_reservation": 3846.6,
+     "arrangement_package_components": [
+      {
+       "component_type": "ticket"
+      },
+      {
+       "component_type": "transportation"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Résidence Côte Brune",
+   "destination_points": [
+    {
+     "name": "Les 2 Alpes"
+    }
+   ],
+   "units": [
+    {
+     "name": "Studio avec coin nuit 4 pers. ST4N",
+     "total_price_obligatory_on_reservation": 2495.6,
+     "arrangement_package_components": [
+      {
+       "component_type": "ticket"
+      },
+      {
+       "component_type": "transportation"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
