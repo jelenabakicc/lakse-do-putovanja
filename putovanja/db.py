@@ -38,7 +38,7 @@ def save_run(db, agency, offers, errors, at=None):
     unique = {}
     for o in offers:
         k = key_of(o)
-        if k not in unique or o["price"] < unique[k]["price"]:
+        if k not in unique or (o["price"] or 0) < (unique[k]["price"] or 0):
             unique[k] = o
     with db:
         if ok:
@@ -46,6 +46,8 @@ def save_run(db, agency, offers, errors, at=None):
         for k, o in unique.items():
             db.execute("INSERT INTO offers VALUES(?,?,?,?,1) ON CONFLICT(key) DO UPDATE SET json=excluded.json, seen=excluded.seen, active=1",
                        (k, agency, json.dumps(o, ensure_ascii=False), at))
+            if o["price"] is None:
+                continue
             last = db.execute("SELECT price FROM prices WHERE key=? ORDER BY at DESC LIMIT 1", (k,)).fetchone()
             if last is None or abs(last["price"] - o["price"]) >= 0.5:
                 db.execute("INSERT INTO prices VALUES(?,?,?)", (k, at, o["price"]))

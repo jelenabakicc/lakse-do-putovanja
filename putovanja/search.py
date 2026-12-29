@@ -43,13 +43,16 @@ ROOM_FIELDS = ("hotel", "unit", "capacity", "price", "oldPrice", "transportExtra
 def search(offers, persons, date, flex, transport, resort=None, country=None, van=None):
     groups = defaultdict(list)
     for o in offers:
-        if (o["transport"] in transport and (not resort or o["resort"] == resort)
+        if ((o["transport"] in transport or o["price"] is None) and (not resort or o["resort"] == resort)
                 and (not country or o["country"] == country) and abs(days_between(date, o["start"])) <= flex):
             groups[o["agency"], o["resort"], o["start"], o["end"], o["transport"]].append(o)
-    results, skipped = [], []
+    results, skipped, on_request = [], [], []
     for (agency, place, start, end, kind), group in groups.items():
         head = {"agency": agency, "resort": place, "country": group[0]["country"], "start": start, "end": end,
                 "nights": days_between(start, end), "transport": kind, "url": group[0]["url"]}
+        if group[0]["price"] is None:
+            on_request.append({**head, "note": group[0]["note"]})
+            continue
         best = best_rooms(group, persons)
         if not best:
             skipped.append(head)
@@ -60,6 +63,7 @@ def search(offers, persons, date, flex, transport, resort=None, country=None, va
         missing = [text for text, on in (
             ("Cena prevoza nije objavljena i nije uračunata.", any(r["transportExtra"] is None for r in rooms)),
             ("Ski pas nije uračunat.", any(not r["skipass"] for r in rooms)),
+            ("Objavljena cena je istekla, a nova nije navedena.", any(r.get("expired") for r in rooms)),
             ("Putarine za ovo mesto nisu potpune.", kind == "own" and (not ride or ride["partial"])),
         ) if on]
         ride_name = {"bus": "bus", "avio": "avion"}.get(kind) or (" i ".join(n for n, on in (("kombi", ride["vans"]), ("auto", ride["cars"])) if on) if ride else None)
@@ -69,4 +73,5 @@ def search(offers, persons, date, flex, transport, resort=None, country=None, va
                         "stayPerPerson": best["total"] / persons if kind == "own" else None, "url": rooms[0]["url"], "total": total, "perPerson": total / persons, "empty": best["empty"],
                         "ride": ride, "missing": missing, "rooms": [{k: r.get(k) for k in ROOM_FIELDS} for r in rooms]})
     results.sort(key=lambda r: (bool(r["missing"]), r["total"]))
-    return {"results": results, "skipped": skipped}
+    on_request.sort(key=lambda r: (r["start"], r["resort"]))
+    return {"results": results, "skipped": skipped, "onRequest": on_request}

@@ -1,4 +1,4 @@
-"""Čitanje cena: python -m putovanja.collect [go2 puzzle skifun]"""
+"""Čitanje cena: python -m putovanja.collect [go2 puzzle skibus skifun skimanijaci]"""
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
@@ -36,5 +36,5 @@ def collect_all(path=store.DEFAULT_PATH, sources=SOURCES, log=print):
 if __name__ == "__main__":
     chosen = [s for s in SOURCES if not sys.argv[1:] or s.__name__.rsplit(".", 1)[-1] in sys.argv[1:]]
     if not chosen:
-        sys.exit("Izaberi: go2, puzzle, skifun")
+        sys.exit("Izaberi: " + ", ".join(s.__name__.rsplit(".", 1)[-1] for s in SOURCES))
     collect_all(sources=chosen)

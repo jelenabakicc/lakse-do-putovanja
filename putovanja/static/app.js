@@ -46,6 +46,12 @@ function card(r, persons) {
       el('table', {}, el('tbody', {}, ...r.ride.lines.map(([a, b]) => el('tr', {}, el('td', {}, a), el('td', {}, eur(b))))))),
     el('a', { href: link(r.url), target: '_blank', rel: 'noopener noreferrer' }, `Otvori kod agencije ${r.agency}`)));
 }
+function asked(r) {
+  return el('article', { className: 'card more' }, el('div', { className: 'top' },
+    el('div', {}, el('h2', {}, r.resort), el('p', {}, r.country), el('p', {}, `${day(r.start)} do ${day(r.end)}, ${r.nights} noći`), el('p', {}, r.agency)),
+    el('div', { className: 'price' }, el('span', { className: 'ride no' }, 'Cena na upit'))),
+    el('p', {}, r.note), el('a', { href: link(r.url), target: '_blank', rel: 'noopener noreferrer' }, `Otvori sajt ${r.agency}`));
+}
 function foot(status) {
   $('#foot').replaceChildren(el('h3', {}, 'Stanje podataka'), ...status.map(s => el('p', { className: s.ok ? '' : 'warn' },
     `${s.agency}: ${s.count} ponuda, pročitano ${new Date(s.at).toLocaleString('sr-Latn')}${s.ok ? '' : '. Čitanje nije bilo potpuno, pa neke ponude mogu da nedostaju ili budu stare.'}`)),
@@ -62,6 +68,7 @@ async function run() {
     const j = await res.json();
     $('#state').textContent = j.results.length ? `Broj ponuda: ${j.results.length}. Prvo najjeftinije.` : 'Nema ponuda koje mogu da prime celu grupu. Probaj veće odstupanje ili drugi prevoz.';
     $('#list').replaceChildren(...j.results.map(r => card(r, +d.get('persons'))),
+      ...(j.onRequest.length ? [el('h2', { className: 'part' }, 'Bez objavljene cene'), ...j.onRequest.map(asked)] : []),
       ...(j.skipped.length ? [el('details', { className: 'card more' }, el('summary', {}, `Još ${j.skipped.length} ponuda sa premalo mesta ili nepoznatim brojem kreveta`),
         el('ul', {}, ...j.skipped.map(s => el('li', {}, el('a', { href: link(s.url), target: '_blank', rel: 'noopener noreferrer' }, `${s.resort}, ${day(s.start)}, ${RIDE[s.transport]}, ${s.agency}`)))))] : []));
     foot(j.status);

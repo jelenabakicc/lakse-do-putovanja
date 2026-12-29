@@ -43,7 +43,7 @@ prijatelji ponovo unose lozinku.
 
 ## Kako radi
 
-- `putovanja/collectors/`: po jedan čitač za Go2 Travelling, Puzzle Group i Ski&Fun.
+- `putovanja/collectors/`: po jedan čitač za Go2 Travelling, Puzzle Group, SkiBus i Ski&Fun, i raspored SkiManijaka bez cena.
 - `putovanja/search.py`: pretraga i najjeftiniji raspored grupe, najviše tri apartmana. Prazan krevet se računa kao plaćen.
 - `putovanja/van.py`: računica za kombi, sa pretpostavkama na vrhu fajla.
 - `putovanja/db.py`: ponude i istorija cena, u `data/ponude.db`.
@@ -55,4 +55,4 @@ prijatelji ponovo unose lozinku.
 
 Na svaki sajt ide jedan po jedan zahtev, sa pauzom. Filip Travel, Big Blue i Fibula zabranjuju
 automatsku pretragu, pa se ne čitaju bez njihove dozvole. Ski&Fun `robots.txt` vraća grešku 500,
-pa pravila nisu poznata. Pre šireg deljenja stranice pitati agencije.
+pa pravila nisu poznata. SkiBus nema `robots.txt`, a SkiManijaci dozvoljavaju čitanje, ali ne objavljuju cene. Pre šireg deljenja stranice pitati agencije.

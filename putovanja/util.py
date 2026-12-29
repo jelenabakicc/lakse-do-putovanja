@@ -61,6 +61,10 @@ def days_between(a, b):
 
 # Sajtovi isto mesto pišu različito. Ovo ih svodi na jedno ime.
 RESORTS = [(re.compile(p, re.I), name, country) for p, name, country in [
+    (r"orelle", "Orelle", "Francuska"),
+    (r"arc\s*1800", "Les Arcs", "Francuska"),
+    (r"isola", "Isola 2000", "Francuska"),
+    (r"longchamp", "Saint François Longchamp", "Francuska"),
     (r"les\s*(2|deux)\s*alpes", "Les 2 Alpes", "Francuska"),
     (r"serre.?chevalier", "Serre Chevalier", "Francuska"),
     (r"les\s*orres", "Les Orres", "Francuska"),

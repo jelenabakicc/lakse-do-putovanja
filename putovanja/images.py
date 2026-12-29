@@ -9,7 +9,7 @@ from PIL import Image, ImageOps
 from .db import DEFAULT_PATH
 
 FOLDER = DEFAULT_PATH.parent / "slike"
-HOSTS = {"topski.aibc-robotics.com", "mcdn.pro", "go2travelling.net"}
+HOSTS = {"topski.aibc-robotics.com", "mcdn.pro", "go2travelling.net", "www.skibus.rs"}
 MAX_BYTES, SIZE = 12_000_000, (720, 480)
 
 

@@ -9,7 +9,7 @@ from datetime import date, datetime, timedelta, timezone
 from flask import Flask, g, jsonify, redirect, render_template, request, send_from_directory, session
 
 from . import db as store
-from .collect import collect_all
+from .collect import SOURCES, collect_all
 from .images import FOLDER
 from .search import search
 from .van import DEFAULTS
@@ -131,7 +131,7 @@ def create_app(path=store.DEFAULT_PATH, password="", images=FOLDER):
 
 def needs_reading(rows, hours=20):
     limit = (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat()
-    return len(rows) < 3 or min(r["at"] for r in rows) < limit
+    return len(rows) < len(SOURCES) or min(r["at"] for r in rows) < limit
 
 
 def scheduler(path=store.DEFAULT_PATH):

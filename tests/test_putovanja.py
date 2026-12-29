@@ -1,12 +1,13 @@
 import io
 import json
+from datetime import date
 from pathlib import Path
 
 import pytest
 from PIL import Image
 
 from putovanja import collect, db as store, images
-from putovanja.collectors import go2, puzzle, skifun
+from putovanja.collectors import SOURCES, go2, puzzle, skibus, skifun, skimanijaci
 from putovanja.search import best_rooms, search
 from putovanja.server import create_app, needs_reading
 from putovanja.util import capacity_of, resort_of
@@ -143,8 +144,8 @@ def test_api_password_search_and_lockout(tmp_path):
 
 def test_needs_reading():
     assert needs_reading([])
-    assert needs_reading([{"at": "2020-01-01T00:00:00Z"}] * 3)
-    assert not needs_reading([{"at": store.now()}] * 3)
+    assert needs_reading([{"at": "2020-01-01T00:00:00Z"}] * len(SOURCES))
+    assert not needs_reading([{"at": store.now()}] * len(SOURCES))
 
 
 def test_price_says_what_it_includes():
@@ -192,3 +193,42 @@ def test_puzzle_images_come_from_accommodation():
     offers = [offer(place="ima"), offer(place="nema"), offer(place=None)]
     puzzle.add_images(offers, Fetch())
     assert [bool(o["image"]) for o in offers] == [True, False, False]
+
+
+ORCIERES = "https://www.skibus.rs/aranzmani/francuska/orcieres/orcieres-13-20-mart-2027/"
+LONGCHAMP = "https://www.skibus.rs/aranzmani/francuska/x/le-grand-domain-saint-francois-longchamp-i-valmorel-13-20-mart-2027/"
+
+
+def test_skibus_prices_empty_beds_and_photos():
+    offers = skibus.parse_trip(text("skibus-orcieres.html"), ORCIERES, today=date(2026, 12, 29))
+    orion = {(o["unit"], o["capacity"]): o["price"] for o in offers if "Orion" in o["hotel"]}
+    assert orion["10-krevetni 3P apartman", 10] == 399 and orion["10-krevetni 3P apartman", 9] == 409
+    assert orion["8-krevetni 3P apartman", 6] == 464
+    assert {(o["resort"], o["start"], o["end"], o["skipass"]) for o in offers} == {("Orcières", "2027-03-13", "2027-03-20", True)}
+    assert all(("Orion" in o["hotel"]) == ("Orion" in o["image"]) for o in offers)
+    best = search(offers, persons=9, date="2027-03-13", flex=0, transport=["bus"])["results"][0]
+    assert best["total"] == 9 * 409 and best["empty"] == 0
+
+
+def test_skibus_expired_first_minute():
+    def cheapest(day):
+        return min(o["price"] for o in skibus.parse_trip(text("skibus-longchamp.html"), LONGCHAMP, today=day))
+
+    assert cheapest(date(2026, 12, 20)) == 419 and cheapest(date(2026, 12, 29)) == 459
+    offers = skibus.parse_trip(text("skibus-longchamp.html").replace("40 evra", ""), LONGCHAMP, today=date(2026, 12, 29))
+    result = search(offers, persons=9, date="2027-03-13", flex=0, transport=["bus"])["results"][0]
+    assert "istekla" in result["missing"][0]
+    with pytest.raises(ValueError, match="cenovnika"):
+        skibus.parse_trip("<p>prazno</p>", ORCIERES)
+
+
+def test_offers_without_price_are_listed_separately(tmp_path):
+    offers = skimanijaci.parse_schedule(text("skimanijaci.html"))
+    march = [o for o in offers if o["start"].startswith("2027-03")]
+    assert [(o["resort"], o["start"], o["end"]) for o in march] == [
+        ("Thyon", "2027-03-06", "2027-03-13"), ("Val Gardena", "2027-03-06", "2027-03-13"),
+        ("Serre Chevalier", "2027-03-13", "2027-03-20"), ("Les 2 Alpes", "2027-03-20", "2027-03-27")]
+    db = store.connect(tmp_path / "a.db")
+    assert store.save_run(db, "SkiManijaci", march, []) == (True, 4)
+    found = search(store.active_offers(db) + [offer()], persons=4, date="2027-03-10", flex=7, transport=["bus"])
+    assert len(found["results"]) == 1 and len(found["onRequest"]) == 3
