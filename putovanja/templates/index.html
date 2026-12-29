@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lakše do putovanja</title><link rel="icon" href="/static/ikona.svg"><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header>
+  <svg class="scene" viewBox="0 0 1440 300" aria-hidden="true">
+    <circle cx="1352" cy="66" r="40" fill="#ffc531"/>
+    <g fill="#fff"><path d="M700 92a18 18 0 0 1 34-9 15 15 0 0 1 25 9 11 11 0 0 1 0 21h-56a11 11 0 0 1-3-21Z"/><path d="M1216 128a14 14 0 0 1 27-7 12 12 0 0 1 20 7 9 9 0 0 1 0 17h-45a9 9 0 0 1-2-17Z"/></g>
+    <path d="M1130 215H3000V300H1130Z" fill="#1c74d0"/>
+    <path d="M1190 236q15-9 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0M1240 256q15-9 30 0t30 0 30 0 30 0 30 0 30 0 30 0" fill="none" stroke="#9bdcff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M1322 216h84l-14 21h-56Z" fill="#d81e56"/><path d="M1360 130v80h-40Z" fill="#fff"/><path d="M1367 144v66h33Z" fill="#ffc531"/><path d="M1363.500 126v92" stroke="#14306e" stroke-width="4"/>
+    <path d="M690 270 880 84 975 180 1040 118 1190 270Z" fill="#3a6cc2"/>
+    <path d="M880 84 932 136.500 908 150 888 130 866 154 842 138 829 134Z" fill="#fff"/><path d="M1040 118 1082 160.500 1060 172 1040 154 1020 168 1001 155Z" fill="#fff"/>
+    <path d="M-1600 300V262Q300 206 700 240T1130 258L1130 300Z" fill="#eef8ff"/>
+    <path d="M1090 262Q1180 226 1290 268L1330 300H1060Z" fill="#ffdf8e"/>
+    <g fill="#0b7f4f"><path d="M742 176l24 38h-12l18 28h-60l18-28h-12Z"/><path d="M790 196l18 28h-9l14 20h-46l14-20h-9Z"/></g>
+    <g stroke-linecap="round" fill="none"><path d="M842 256 868 152q3-11 12-13" stroke="#d81e56" stroke-width="10"/><path d="M880 256 854 152q-3-11-12-13" stroke="#ffc531" stroke-width="10"/><path d="M850 224l7 2M872 224l-7 2" stroke="#14306e" stroke-width="8"/></g>
+    <path d="M915 262H1125" stroke="#14306e" stroke-width="8" stroke-linecap="round"/>
+    <rect x="936" y="186" width="164" height="66" rx="14" fill="#d81e56"/><path d="M936 226h164v12H936Z" fill="#ffc531"/>
+    <g fill="#e3f5ff"><rect x="948" y="197" width="28" height="22" rx="4"/><rect x="982" y="197" width="28" height="22" rx="4"/><rect x="1016" y="197" width="28" height="22" rx="4"/><path d="M1054 197h34q6 2 7 9v20h-41Z"/></g>
+    <g fill="#14306e" stroke="#fff" stroke-width="5"><circle cx="972" cy="252" r="12"/><circle cx="1066" cy="252" r="12"/></g>
+    <path d="M1196 252 1212 184" stroke="#14306e" stroke-width="5" stroke-linecap="round"/><path d="M1160 190a54 54 0 0 1 105 25Z" fill="#fff"/><path d="M1212 149a54 54 0 0 0-52 41l35 8q2-28 17-49ZM1212 149q14 24 18 58l35 8a54 54 0 0 0-53-66Z" fill="#d81e56"/>
+    <path d="M905 62Q990 98 1082 72" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/>
+    <g transform="translate(1150 52) rotate(-14)"><path d="M-10-6-34-44h16L22-6Z" fill="#c9e6fa"/><path d="M-62-32h14l18 22h-26Z" fill="#d81e56"/><path d="M-62-10H40q24 2 28 12-4 9-28 10H-36q-22-2-26-22Z" fill="#fff"/><path d="M42-9q20 2 25 10H46Z" fill="#14306e"/><path d="M-8 4-40 44h17L28 4Z" fill="#d81e56"/></g>
+    <path d="M-1600 300V284Q-1540 276-1480 284T-1360 284H1060Q1100 276 1140 284T1220 284 1300 284 1380 284 1460 284 1540 284 1620 284 1700 284 1780 284H3000V300Z" fill="#eef8ff"/>
+  </svg>
+  <div class="head"><h1>Lakše do putovanja</h1><p>Skijanje u martu 2027, sa cenom za celu ekipu</p></div>
+</header>
+<main>
+<form id="f">
+  <fieldset><legend>Tip putovanja</legend>
+    <label class="pill"><input type="radio" name="kind" checked>Zimovanje</label>
+    <label class="pill off"><input type="radio" name="kind" disabled>Letovanje, uskoro</label>
+    <label class="pill off"><input type="radio" name="kind" disabled>Evropski grad, uskoro</label></fieldset>
+  <div class="row">
+    <label>Država ili mesto<select name="place"><option value="">Sva mesta</option></select></label>
+    <label>Prvi dan boravka<input type="date" name="date" value="2027-03-10" min="2027-03-01" max="2027-03-31"></label>
+    <label>Odstupanje<select name="flex"><option value="0">Tačan datum</option><option value="2">± 2 dana</option><option value="4">± 4 dana</option><option value="7" selected>± 7 dana</option><option value="31">Ceo mart</option></select></label>
+    <label>Broj osoba<input type="number" name="persons" value="9" min="1" max="20" required></label>
+  </div>
+  <fieldset><legend>Prevoz</legend>
+    <label class="pill"><input type="checkbox" name="t" value="bus" checked>Bus</label>
+    <label class="pill"><input type="checkbox" name="t" value="avio" checked>Avion</label>
+    <label class="pill"><input type="checkbox" name="t" value="own" checked>Sopstveni ili kombi</label></fieldset>
+  <details><summary>Podešavanja za kombi</summary><div class="row" id="van"></div></details>
+  <button>Pretraži</button>
+</form>
+<section id="drops" hidden></section>
+<p id="state" role="status"></p>
+<section id="list" aria-live="polite"></section>
+<footer id="foot"></footer>
+</main>
+<script type="module" src="/static/app.js"></script>
+</body></html>
